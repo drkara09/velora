@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b1120" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Velora</title>
   <link rel="manifest" href="manifest.json" />
   <style>
@@ -13,7 +11,6 @@
       --bg-main: #060b16;
       --bg-surface: #0f172a;
       --bg-elevated: #17233f;
-      --bg-hover: #1e2d52;
       --accent: #3b82f6;
       --accent-bright: #60a5fa;
       --text-main: #f8fafc;
@@ -22,12 +19,7 @@
       --radius: 14px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -35,370 +27,152 @@
       color: var(--text-main);
       height: 100dvh;
       display: grid;
-      grid-template-rows: 1fr 86px;
+      grid-template-rows: 1fr 82px;
       overflow: hidden;
     }
 
-    /* Main Workspace */
-    .app-shell {
-      display: grid;
-      grid-template-columns: 230px 1fr;
-      overflow: hidden;
-    }
+    .app-shell { display: grid; grid-template-columns: 230px 1fr; overflow: hidden; }
 
-    /* Sidebar */
     .sidebar {
       background: var(--bg-surface);
       border-right: 1px solid var(--border);
       padding: 20px 14px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 4px 10px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px; }
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 34px; height: 34px; border-radius: 10px;
       background: linear-gradient(135deg, #2563eb, #60a5fa);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 1.1rem;
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+      display: grid; place-items: center; font-weight: 900; color: #fff;
     }
+    .brand-name { font-size: 1.35rem; font-weight: 800; }
 
-    .brand-name {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: var(--text-main);
-    }
-
-    .nav {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
+    .nav { display: flex; flex-direction: column; gap: 6px; }
     .nav-btn {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 0;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.96rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: left;
-      transition: 0.15s ease;
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 14px; border-radius: 10px; border: 0;
+      background: transparent; color: var(--text-muted);
+      font-size: 0.95rem; font-weight: 600; cursor: pointer; text-align: left;
     }
+    .nav-btn:hover { background: var(--bg-elevated); color: var(--text-main); }
+    .nav-btn.active { background: rgba(59, 130, 246, 0.16); color: var(--accent-bright); }
 
-    .nav-btn:hover {
-      background: var(--bg-elevated);
-      color: var(--text-main);
-    }
-
-    .nav-btn.active {
-      background: rgba(59, 130, 246, 0.16);
-      color: var(--accent-bright);
-    }
-
-    .sidebar-footer {
-      margin-top: auto;
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    /* Main Content */
     .main {
       padding: 20px 24px 28px;
       overflow-y: auto;
       background: radial-gradient(circle at top right, #122140 0%, var(--bg-main) 55%);
     }
 
-    .topbar {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      background: rgba(6, 11, 22, 0.78);
-      backdrop-filter: blur(12px);
-      padding: 8px 0 12px;
-    }
-
-    .search-box {
-      flex: 1;
-      max-width: 520px;
-      display: flex;
-      align-items: center;
+    .add-bar {
+      display: flex; flex-wrap: wrap; gap: 8px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 6px 4px 16px;
-      transition: 0.15s ease;
+      padding: 12px; border-radius: var(--radius);
+      margin-bottom: 20px;
     }
 
-    .search-box:focus-within {
-      border-color: var(--accent-bright);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
-    }
-
-    .search-box input {
-      flex: 1;
-      background: transparent;
-      border: 0;
-      outline: none;
+    .add-bar input {
+      flex: 1; min-width: 160px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       color: var(--text-main);
-      font-size: 0.95rem;
-      padding: 8px 6px;
+      padding: 10px 12px; font-size: 0.9rem; outline: none;
+    }
+    .add-bar input:focus { border-color: var(--accent-bright); }
+
+    .btn-primary {
+      background: var(--accent); color: #fff; border: 0;
+      border-radius: 10px; padding: 10px 16px;
+      font-weight: 700; cursor: pointer;
     }
 
-    .search-box input::placeholder {
-      color: var(--text-muted);
+    .player-stage {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+      align-items: center;
     }
 
-    .search-btn {
-      background: var(--accent);
-      color: #fff;
-      border: 0;
-      border-radius: 999px;
-      padding: 9px 18px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
+    #yt-frame-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
     }
 
-    .section-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      margin-bottom: 14px;
-    }
+    .stage-info h2 { font-size: 1.25rem; margin-bottom: 6px; }
+    .stage-info p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
 
-    .status-msg {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-bottom: 16px;
-    }
+    .section-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 12px; }
 
-    /* Track Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 14px;
     }
 
     .card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px;
+      padding: 10px;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      display: flex; flex-direction: column; gap: 8px;
       position: relative;
+      transition: 0.15s ease;
     }
-
-    .card:hover {
-      background: var(--bg-elevated);
-      transform: translateY(-2px);
-      border-color: rgba(96, 165, 250, 0.35);
-    }
-
-    .card.playing {
-      border-color: var(--accent-bright);
-      background: var(--bg-elevated);
-    }
+    .card:hover { background: var(--bg-elevated); transform: translateY(-2px); }
+    .card.playing { border-color: var(--accent-bright); background: var(--bg-elevated); }
 
     .cover {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 10px;
-      object-fit: cover;
-      background: var(--bg-elevated);
+      width: 100%; aspect-ratio: 16 / 9;
+      border-radius: 8px; object-fit: cover; background: var(--bg-elevated);
+    }
+    .card-title { font-size: 0.92rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-artist { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .del-btn {
+      position: absolute; top: 14px; right: 14px;
+      background: rgba(6, 11, 22, 0.8); color: #f87171;
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 2px 7px; font-size: 0.72rem; cursor: pointer;
     }
 
-    .card-title {
-      font-size: 0.94rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .card-artist {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Bottom Player Bar */
     .player-bar {
       background: #080f1f;
       border-top: 1px solid var(--border);
       padding: 10px 20px;
-      display: grid;
-      grid-template-columns: 1.2fr 1.6fr 0.8fr;
-      align-items: center;
-      gap: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
 
-    .now-playing {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
+    .now-title { font-size: 0.95rem; font-weight: 700; }
+    .now-artist { font-size: 0.8rem; color: var(--text-muted); }
 
-    .mini-cover {
-      width: 52px;
-      height: 52px;
-      border-radius: 8px;
-      object-fit: cover;
-      background: var(--bg-elevated);
-      flex-shrink: 0;
-    }
-
-    .now-info {
-      min-width: 0;
-    }
-
-    .now-title {
-      font-size: 0.94rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .now-artist {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
+    .ctrl-buttons { display: flex; align-items: center; gap: 12px; }
     .icon-btn {
-      background: transparent;
-      border: 0;
-      color: var(--text-muted);
-      font-size: 1.15rem;
-      cursor: pointer;
-      padding: 6px;
-      border-radius: 8px;
-      transition: 0.15s ease;
+      background: transparent; border: 0; color: var(--text-main);
+      font-size: 1.2rem; cursor: pointer; padding: 6px 10px;
     }
-
-    .icon-btn:hover {
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .icon-btn.liked {
-      color: #60a5fa;
-    }
-
-    .controls-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .ctrl-buttons {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
     .play-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 0;
-      background: var(--text-main);
-      color: #060b16;
-      font-size: 1.05rem;
-      font-weight: 900;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: transform 0.12s ease;
+      width: 42px; height: 42px; border-radius: 50%; border: 0;
+      background: var(--text-main); color: #060b16;
+      font-size: 1.05rem; font-weight: 900; cursor: pointer;
     }
 
-    .play-btn:active {
-      transform: scale(0.94);
-    }
-
-    .progress-wrap {
-      width: 100%;
-      max-width: 460px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    input[type="range"] {
-      flex: 1;
-      accent-color: var(--accent-bright);
-      cursor: pointer;
-      height: 4px;
-    }
-
-    .volume-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    .volume-wrap input[type="range"] {
-      max-width: 100px;
-    }
-
-    /* Mobile / Narrow Portrait */
-    @media (max-width: 720px) {
-      .app-shell {
-        grid-template-columns: 1fr;
-      }
-      .sidebar {
-        display: none;
-      }
-      .player-bar {
-        grid-template-columns: 1fr auto;
-      }
-      .volume-wrap {
-        display: none;
-      }
-      .progress-wrap {
-        display: none;
-      }
+    @media (max-width: 780px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .player-stage { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -409,140 +183,99 @@
         <div class="brand-icon">V</div>
         <div class="brand-name">Velora</div>
       </div>
-
       <nav class="nav">
-        <button class="nav-btn active" id="navHome">🏠 Home</button>
-        <button class="nav-btn" id="navSearch">🔍 Search</button>
-        <button class="nav-btn" id="navLiked">💙 Liked Songs</button>
+        <button class="nav-btn active">🎵 Sinhala Mix (YT)</button>
       </nav>
-
-      <div class="sidebar-footer">
-        <strong>Ad-Free Audio</strong><br />
-        Dark Blue Edition • Tablet PWA
-      </div>
     </aside>
 
     <main class="main">
-      <div class="topbar">
-        <form class="search-box" id="searchForm">
-          <input type="text" id="searchInput" placeholder="Search songs or artists on Velora..." />
-          <button class="search-btn" type="submit">Search</button>
-        </form>
-      </div>
+      <form class="add-bar" id="addForm">
+        <input type="text" id="ytInput" placeholder="Paste YouTube link or Video ID..." required />
+        <input type="text" id="titleInput" placeholder="Song name (optional)" />
+        <input type="text" id="artistInput" placeholder="Artist (optional)" />
+        <button class="btn-primary" type="submit">+ Add & Play</button>
+      </form>
 
-      <h1 class="section-title" id="sectionTitle">Trending Now</h1>
-      <div class="status-msg" id="statusMsg">Loading online tracks...</div>
+      <section class="player-stage">
+        <div id="yt-frame-wrap"><div id="yt-player"></div></div>
+        <div class="stage-info">
+          <h2 id="stageTitle">Select a song</h2>
+          <p id="stageArtist">YouTube Embed Mode • Paste any Sinhala YouTube song link above to add it to your Velora playlist.</p>
+          <p id="ytStatus" style="color: #60a5fa; margin-top: 8px;"></p>
+        </div>
+      </section>
+
+      <h1 class="section-title">My Sinhala Playlist</h1>
       <div class="grid" id="trackGrid"></div>
     </main>
   </div>
 
   <footer class="player-bar">
-    <div class="now-playing">
-      <img class="mini-cover" id="miniCover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%2317233f'/%3E%3Ctext x='50%25' y='54%25' font-size='28' fill='%2360a5fa' text-anchor='middle' font-family='sans-serif'%3EV%3C/text%3E%3C/svg%3E" alt="cover" />
-      <div class="now-info">
-        <div class="now-title" id="nowTitle">Nothing playing</div>
-        <div class="now-artist" id="nowArtist">Pick a song to start</div>
-      </div>
-      <button class="icon-btn" id="likeBtn" title="Like song">♡</button>
+    <div>
+      <div class="now-title" id="nowTitle">Nothing playing</div>
+      <div class="now-artist" id="nowArtist">Velora YouTube Mode</div>
     </div>
-
-    <div class="controls-center">
-      <div class="ctrl-buttons">
-        <button class="icon-btn" id="prevBtn" title="Previous">⏮</button>
-        <button class="play-btn" id="playPauseBtn" title="Play / Pause">▶</button>
-        <button class="icon-btn" id="nextBtn" title="Next">⏭</button>
-      </div>
-      <div class="progress-wrap">
-        <span id="curTime">0:00</span>
-        <input type="range" id="seekBar" min="0" max="100" value="0" />
-        <span id="durTime">0:00</span>
-      </div>
-    </div>
-
-    <div class="volume-wrap">
-      <span>🔊</span>
-      <input type="range" id="volBar" min="0" max="1" step="0.02" value="0.85" />
+    <div class="ctrl-buttons">
+      <button class="icon-btn" id="prevBtn">⏮</button>
+      <button class="play-btn" id="playPauseBtn">▶</button>
+      <button class="icon-btn" id="nextBtn">⏭</button>
     </div>
   </footer>
 
-  <audio id="audio"></audio>
-
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
-    const APP_NAME = "VeloraPWA";
-    const FALLBACK_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect width='200' height='200' fill='%2317233f'/%3E%3Ctext x='50%25' y='54%25' font-size='64' fill='%2360a5fa' text-anchor='middle' font-family='sans-serif'%3EV%3C/text%3E%3C/svg%3E";
+    const DEFAULT_TRACKS = [
+      { id: "d2v9T43P9i8", title: "Sample Sinhala Song 1", artist: "Replace or add your own YT link" },
+      { id: "kJQP7kiw5Fk", title: "Test Track (Embed Check)", artist: "Check if player loads" }
+    ];
 
-    let host = "https://discoveryprovider.audius.co";
-    let currentList = [];
-    let currentIndex = -1;
-    let liked = JSON.parse(localStorage.getItem("velora_liked") || "[]");
+    let tracks = JSON.parse(localStorage.getItem("velora_yt_tracks") || "null") || DEFAULT_TRACKS;
+    let currentIndex = 0;
+    let player = null;
+    let isPlaying = false;
 
-    const audio = document.getElementById("audio");
     const grid = document.getElementById("trackGrid");
-    const statusMsg = document.getElementById("statusMsg");
-    const sectionTitle = document.getElementById("sectionTitle");
-    const searchInput = document.getElementById("searchInput");
-
-    const miniCover = document.getElementById("miniCover");
+    const stageTitle = document.getElementById("stageTitle");
+    const stageArtist = document.getElementById("stageArtist");
+    const ytStatus = document.getElementById("ytStatus");
     const nowTitle = document.getElementById("nowTitle");
     const nowArtist = document.getElementById("nowArtist");
     const playPauseBtn = document.getElementById("playPauseBtn");
-    const likeBtn = document.getElementById("likeBtn");
-    const seekBar = document.getElementById("seekBar");
-    const curTime = document.getElementById("curTime");
-    const durTime = document.getElementById("durTime");
-    const volBar = document.getElementById("volBar");
 
-    audio.volume = Number(volBar.value);
-
-    async function pickHost() {
+    function extractVideoId(input) {
+      const str = input.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
       try {
-        const res = await fetch("https://api.audius.co");
-        const json = await res.json();
-        if (json?.data?.length) host = json.data[0];
+        const u = new URL(str);
+        if (u.hostname.includes("youtu.be")) return u.pathname.slice(1).slice(0, 11);
+        const v = u.searchParams.get("v");
+        if (v) return v.slice(0, 11);
       } catch (_) {}
+      return null;
     }
 
-    function fmtTime(sec) {
-      if (!isFinite(sec)) return "0:00";
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60).toString().padStart(2, "0");
-      return `${m}:${s}`;
+    function saveTracks() {
+      localStorage.setItem("velora_yt_tracks", JSON.stringify(tracks));
     }
 
-    function isLiked(id) {
-      return liked.some(t => t.id === id);
-    }
-
-    function updateLikeUI() {
-      const track = currentList[currentIndex];
-      if (!track) {
-        likeBtn.textContent = "♡";
-        likeBtn.classList.remove("liked");
-        return;
-      }
-      const yes = isLiked(track.id);
-      likeBtn.textContent = yes ? "♥" : "♡";
-      likeBtn.classList.toggle("liked", yes);
-    }
-
-    function renderTracks(tracks) {
+    function renderGrid() {
       grid.innerHTML = "";
-      if (!tracks.length) {
-        statusMsg.textContent = "No songs found.";
-        return;
-      }
-      statusMsg.textContent = `${tracks.length} tracks ready • Ad-free`;
       tracks.forEach((t, idx) => {
-        const art = t.artwork?.["480x480"] || t.artwork?.["150x150"] || FALLBACK_IMG;
         const card = document.createElement("div");
-        card.className = "card" + (currentList[currentIndex]?.id === t.id ? " playing" : "");
+        card.className = "card" + (idx === currentIndex ? " playing" : "");
         card.innerHTML = `
-          <img class="cover" src="${art}" alt="" loading="lazy" />
+          <img class="cover" src="https://i.ytimg.com/vi/${t.id}/hqdefault.jpg" alt="" loading="lazy" />
           <div class="card-title">${t.title}</div>
-          <div class="card-artist">${t.user?.name || "Unknown Artist"}</div>
+          <div class="card-artist">${t.artist}</div>
+          <button class="del-btn" title="Remove">✕</button>
         `;
-        card.onclick = () => {
-          currentList = tracks;
+        card.onclick = (e) => {
+          if (e.target.classList.contains("del-btn")) {
+            tracks.splice(idx, 1);
+            saveTracks();
+            renderGrid();
+            return;
+          }
           playIndex(idx);
         };
         grid.appendChild(card);
@@ -550,138 +283,70 @@
     }
 
     function playIndex(idx) {
-      if (idx < 0 || idx >= currentList.length) return;
-      currentIndex = idx;
-      const t = currentList[idx];
-      const art = t.artwork?.["480x480"] || t.artwork?.["150x150"] || FALLBACK_IMG;
-
-      miniCover.src = art;
+      if (!tracks.length) return;
+      currentIndex = (idx + tracks.length) % tracks.length;
+      const t = tracks[currentIndex];
+      stageTitle.textContent = t.title;
+      stageArtist.textContent = t.artist;
       nowTitle.textContent = t.title;
-      nowArtist.textContent = t.user?.name || "Unknown Artist";
-      updateLikeUI();
+      nowArtist.textContent = t.artist;
+      ytStatus.textContent = "";
 
-      audio.src = `${host}/v1/tracks/${t.id}/stream?app_name=${APP_NAME}`;
-      audio.play().then(() => {
-        playPauseBtn.textContent = "⏸";
-      }).catch(() => {
-        statusMsg.textContent = "Could not stream this track. Try another one.";
+      if (player && player.loadVideoById) {
+        player.loadVideoById(t.id);
+      }
+      renderGrid();
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      player = new YT.Player("yt-player", {
+        height: "100%",
+        width: "100%",
+        videoId: tracks[0]?.id || "",
+        playerVars: { autoplay: 0, controls: 1, rel: 0, modestbranding: 1 },
+        events: {
+          onStateChange: (e) => {
+            if (e.data === YT.PlayerState.PLAYING) {
+              isPlaying = true;
+              playPauseBtn.textContent = "⏸";
+            } else if (e.data === YT.PlayerState.PAUSED) {
+              isPlaying = false;
+              playPauseBtn.textContent = "▶";
+            } else if (e.data === YT.PlayerState.ENDED) {
+              playIndex(currentIndex + 1);
+            }
+          },
+          onError: () => {
+            ytStatus.textContent = "⚠️ This video blocked embedding. Try another YouTube link.";
+          }
+        }
       });
+    };
 
-      if ("mediaSession" in navigator) {
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title: t.title,
-          artist: t.user?.name || "Unknown Artist",
-          artwork: [{ src: art, sizes: "480x480", type: "image/jpeg" }]
-        });
-      }
-      renderTracks(currentList);
-    }
-
-    async function loadTrending() {
-      setActiveNav("navHome");
-      sectionTitle.textContent = "Trending Now";
-      statusMsg.textContent = "Loading trending songs...";
-      try {
-        const res = await fetch(`${host}/v1/tracks/trending?app_name=${APP_NAME}&limit=24`);
-        const json = await res.json();
-        const tracks = json.data || [];
-        renderTracks(tracks);
-      } catch {
-        statusMsg.textContent = "Network error. Check your internet connection.";
-      }
-    }
-
-    async function searchTracks(query) {
-      setActiveNav("navSearch");
-      sectionTitle.textContent = `Results for "${query}"`;
-      statusMsg.textContent = "Searching...";
-      try {
-        const res = await fetch(`${host}/v1/tracks/search?query=${encodeURIComponent(query)}&app_name=${APP_NAME}&limit=24`);
-        const json = await res.json();
-        const tracks = json.data || [];
-        renderTracks(tracks);
-      } catch {
-        statusMsg.textContent = "Search failed. Try again.";
-      }
-    }
-
-    function setActiveNav(id) {
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById(id)?.classList.add("active");
-    }
-
-    document.getElementById("searchForm").addEventListener("submit", (e) => {
+    document.getElementById("addForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const q = searchInput.value.trim();
-      if (q) searchTracks(q);
+      const id = extractVideoId(document.getElementById("ytInput").value);
+      if (!id) {
+        ytStatus.textContent = "Invalid YouTube link or ID.";
+        return;
+      }
+      const title = document.getElementById("titleInput").value.trim() || `YouTube Song (${id})`;
+      const artist = document.getElementById("artistInput").value.trim() || "Added by You";
+      tracks.unshift({ id, title, artist });
+      saveTracks();
+      document.getElementById("addForm").reset();
+      playIndex(0);
     });
-
-    document.getElementById("navHome").onclick = loadTrending;
-    document.getElementById("navSearch").onclick = () => {
-      setActiveNav("navSearch");
-      searchInput.focus();
-    };
-    document.getElementById("navLiked").onclick = () => {
-      setActiveNav("navLiked");
-      sectionTitle.textContent = "Liked Songs";
-      renderTracks(liked);
-    };
 
     playPauseBtn.onclick = () => {
-      if (!audio.src) return;
-      if (audio.paused) {
-        audio.play();
-        playPauseBtn.textContent = "⏸";
-      } else {
-        audio.pause();
-        playPauseBtn.textContent = "▶";
-      }
+      if (!player || !player.getPlayerState) return;
+      if (isPlaying) player.pauseVideo();
+      else player.playVideo();
     };
+    document.getElementById("nextBtn").onclick = () => playIndex(currentIndex + 1);
+    document.getElementById("prevBtn").onclick = () => playIndex(currentIndex - 1);
 
-    document.getElementById("nextBtn").onclick = () => {
-      if (currentList.length) playIndex((currentIndex + 1) % currentList.length);
-    };
-    document.getElementById("prevBtn").onclick = () => {
-      if (currentList.length) playIndex((currentIndex - 1 + currentList.length) % currentList.length);
-    };
-
-    likeBtn.onclick = () => {
-      const track = currentList[currentIndex];
-      if (!track) return;
-      if (isLiked(track.id)) {
-        liked = liked.filter(t => t.id !== track.id);
-      } else {
-        liked.unshift(track);
-      }
-      localStorage.setItem("velora_liked", JSON.stringify(liked));
-      updateLikeUI();
-    };
-
-    audio.addEventListener("timeupdate", () => {
-      if (audio.duration) {
-        seekBar.value = (audio.currentTime / audio.duration) * 100;
-        curTime.textContent = fmtTime(audio.currentTime);
-        durTime.textContent = fmtTime(audio.duration);
-      }
-    });
-
-    audio.addEventListener("ended", () => {
-      if (currentList.length) playIndex((currentIndex + 1) % currentList.length);
-    });
-
-    seekBar.addEventListener("input", () => {
-      if (audio.duration) audio.currentTime = (seekBar.value / 100) * audio.duration;
-    });
-
-    volBar.addEventListener("input", () => {
-      audio.volume = Number(volBar.value);
-    });
-
-    (async () => {
-      await pickHost();
-      await loadTrending();
-    })();
+    renderGrid();
   </script>
 </body>
 </html>
-
